@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import Header from "../../components/Header";
+import { TeamArt, GrowthArt } from "../../components/Art";
+import { hrTypeIcons, sizeIcons } from "../../lib/icons";
 import { whatIsHr, hrTypes, sizes, factors } from "../../lib/learn";
 
 export const metadata: Metadata = { title: "เรียนรู้ HR — HR Starter Hub" };
@@ -10,7 +12,8 @@ export default function Learn() {
       <Header />
       <main>
         <section className="hero small">
-          <div className="wrap">
+          <div className="wrap hero-grid">
+            <div>
             <h1>เรียนรู้พื้นฐาน HR</h1>
             <p>HR คืออะไร · HR มีกี่ประเภท · แต่ละตำแหน่งทำอะไร · บริษัทขนาดไหนควรมี HR กี่คน</p>
             <div className="cta">
@@ -18,6 +21,8 @@ export default function Learn() {
               <a className="btn ghost" href="#types">ประเภท HR</a>
               <a className="btn ghost" href="#size">ขนาดบริษัท</a>
             </div>
+            </div>
+            <div className="hero-art"><TeamArt /></div>
           </div>
         </section>
 
@@ -35,8 +40,9 @@ export default function Learn() {
         <section id="types" className="wrap sec">
           <h2>2. ประเภท HR และหน้าที่</h2>
           <div className="grid">
-            {hrTypes.map((t) => (
+            {hrTypes.map((t, i) => (
               <article className="card" key={t.name}>
+                <span className="ico">{hrTypeIcons[i]}</span>
                 <h3>{t.name}</h3>
                 <p className="mini"><b>หน้าที่:</b> {t.duty}</p>
                 <p className="mini"><b>ทักษะ:</b> {t.skill}</p>
@@ -49,12 +55,13 @@ export default function Learn() {
 
         <section id="size" className="wrap sec">
           <h2>3. ขนาดบริษัท กับโครงสร้าง HR</h2>
+          <div className="split rev"><GrowthArt /><p className="lead">บริษัทเล็กมักมี HR คนเดียวทำทุกอย่าง เมื่อโตขึ้นจึงแยกเป็นทีมเฉพาะทาง — ตารางด้านล่างเป็นแนวทางคร่าวๆ</p></div>
           <div className="tablewrap">
             <table>
               <thead><tr><th>ขนาด (จำนวนพนักงาน)</th><th>ทีม HR ที่เหมาะ (ประมาณ)</th><th>ข้อแนะนำ</th></tr></thead>
               <tbody>
                 {sizes.map((s) => (
-                  <tr key={s.size}><td data-l="ขนาด"><b>{s.size}</b></td><td data-l="ทีม HR">{s.team}</td><td data-l="ข้อแนะนำ">{s.tips}</td></tr>
+                  <tr key={s.size}><td data-l="ขนาด"><b>{sizeIcons[sizes.indexOf(s)]} {s.size}</b></td><td data-l="ทีม HR">{s.team}</td><td data-l="ข้อแนะนำ">{s.tips}</td></tr>
                 ))}
               </tbody>
             </table>
