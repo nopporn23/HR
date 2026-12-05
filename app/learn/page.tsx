@@ -2,6 +2,7 @@ import Ico from "../../components/Ico";
 import type { Metadata } from "next";
 import Footer from "../../components/Footer";
 import Header from "../../components/Header";
+import OrgChart from "../../components/OrgChart";
 import Iso3D from "../../components/Iso3D";
 import { GrowthArt } from "../../components/Art";
 import { hrTypeIcons, sizeIcons } from "../../lib/icons";
@@ -76,6 +77,8 @@ export default function Learn() {
             <p className="mini">ตัวอย่าง: 200 คน ≈ 2 HR · 500 คน ≈ 5 HR · 1,000 คน ≈ 10 HR</p>
             <small>* เป็นค่าประมาณ/ข้อเสนอแนะ ไม่ใช่มาตรฐานตามกฎหมาย — ในทางปฏิบัติช่วงที่ใช้กันมักอยู่ราว 1:60 ถึง 1:150 ขึ้นกับลักษณะธุรกิจ</small>
           </div>
+          <h3 className="sub">ตัวอย่างผังองค์กรฝ่าย HR ตามขนาดบริษัท</h3>
+          <OrgChart />
           <h3 className="sub">ปัจจัยที่ทำให้ต้องการ HR มากหรือน้อยกว่ากฎข้างต้น</h3>
           <ul className="plain">{factors.map((f) => <li key={f}>{f}</li>)}</ul>
         </section>

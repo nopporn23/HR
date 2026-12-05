@@ -234,3 +234,25 @@ td b .ico.sm{margin-bottom:0}
 .btn-mini.ok{background:#1e8449}.btn-mini.bad{background:#b3261e}
 .acts{display:flex;gap:6px}.acts form{margin:0}
 .dbtest{display:grid;gap:10px;margin:10px 0}
+
+/* ---------- org chart ---------- */
+.orgtabs{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0 14px}
+.orgtabs button{font:inherit;cursor:pointer;border:1px solid #c9d6e3;background:#fff;color:var(--navy);border-radius:10px;padding:8px 14px;font-weight:600;display:grid;text-align:left;line-height:1.25}
+.orgtabs button small{font-weight:400;font-size:12px;color:#5b6b7c}
+.orgtabs button.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+.orgtabs button.on small{color:#cfe0f0}
+.org{display:flex;flex-direction:column;align-items:center}
+.onode{border-radius:10px;padding:10px 14px;text-align:center;font-size:14.5px;line-height:1.35}
+.onode small{display:block;font-weight:400;font-size:12.5px;color:#5b6b7c;margin-top:2px}
+.onode.exec{background:#eaf1f8;border:1px solid #b8c9db;color:var(--navy);font-weight:700;min-width:220px}
+.onode.head{background:var(--navy);color:#fff;font-weight:700;min-width:220px}
+.onode.head small{color:#cfe0f0}
+.oline{width:2px;height:18px;background:#b8c9db}
+.obar{width:min(86%,640px);height:2px;background:#b8c9db}
+.ounits{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;width:100%;margin-top:0;padding-top:12px}
+.onode.unit{background:#fff;border:1px solid var(--blue);color:var(--navy);display:grid;gap:2px;align-content:start}
+.onode.unit.out{border-style:dashed;background:#f6f8fb}
+.cnt{justify-self:center;background:var(--tint,#eaf1f8);color:var(--blue);border-radius:999px;padding:0 10px;font-size:12px;font-weight:600}
+.oside{display:flex;gap:10px;flex-wrap:wrap;align-items:stretch;justify-content:center;margin-top:16px;width:100%;padding-top:12px;border-top:1px dashed #b8c9db}
+.oside>span{width:100%;text-align:center;font-size:12.5px;color:#5b6b7c}
+.onode.dot{border:1.5px dashed #8aa3bd;background:#fff;color:var(--navy);flex:1 1 200px;max-width:320px}
