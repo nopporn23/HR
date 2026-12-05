@@ -153,3 +153,22 @@ tbody tr:hover{background:#f3f1ff}
 .hero-art .art{animation:bob 6s ease-in-out infinite}
 @media(max-width:800px){.split,.split.rev{grid-template-columns:1fr}.split .art{max-width:380px;margin:0 auto}}
 @keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+
+/* TOOLS & TAGS */
+.fld{display:flex;flex-direction:column;gap:4px;margin:8px 0;font-size:14px;color:var(--soft)}
+.fld input,.fld select{font:inherit;font-size:16px;padding:9px 12px;border:1px solid var(--line);border-radius:10px;background:#fbfaff;color:var(--text)}
+.fld input:focus,.fld select:focus{outline:2px solid var(--violet);border-color:transparent}
+.row3{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px}
+.result{background:linear-gradient(135deg,#eef2ff,#fdf2f8);border-radius:12px;padding:12px 14px;margin:10px 0;display:flex;flex-direction:column;gap:6px}
+.result b{font-size:19px;color:var(--ink)}
+.result small{color:var(--soft);font-size:13px}
+.tools{grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
+.tool.wide{grid-column:1/-1}
+.tag{display:inline-block;font-size:12px;padding:1px 9px;border-radius:999px;font-weight:600;white-space:nowrap}
+.tag.ok{background:#dcfce7;color:#166534}
+.tag.chk{background:#fef3c7;color:#92400e}
+.lawlist{list-style:none;padding:0!important;margin:8px 0 0}
+.lawlist li{padding:8px 0;border-bottom:1px dashed var(--line);font-size:15px}
+.lawlist li:last-child{border:0}
+.ref{color:var(--violet);font-size:13px}
+.warn a,.muted a{color:var(--indigo)}

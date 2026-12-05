@@ -26,6 +26,20 @@ export default function Home() {
           </div>
         </section>
 
+        <section className="wrap sec">
+          <h2>เริ่มที่นี่ — ตัวช่วยสำหรับ HR ใหม่</h2>
+          <div className="grid">
+            {[
+              { h: "/learn", i: "🎓", t: "เรียนรู้ HR", d: "HR คืออะไร ประเภท หน้าที่ และขนาดทีม" },
+              { h: "/law", i: "⚖️", t: "กฎหมายแรงงานพื้นฐาน", d: "เวลาทำงาน วันหยุด การลา OT ค่าชดเชย" },
+              { h: "/tools", i: "🧮", t: "เครื่องมือคำนวณ", d: "OT ประกันสังคม อายุงาน ค่าชดเชย" },
+              { h: "/calendar", i: "🗓️", t: "ปฏิทินงาน HR", d: "งานรายเดือน/รายปีที่ห้ามลืม" },
+            ].map((x) => (
+              <a key={x.h} href={x.h} className="card link"><span className="ico">{x.i}</span><strong>{x.t} →</strong><span>{x.d}</span></a>
+            ))}
+          </div>
+        </section>
+
         <section id="steps" className="wrap sec">
           <h2>1. ขั้นตอนรับพนักงานใหม่ (Onboarding)</h2>
           <div className="split">

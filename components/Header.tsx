@@ -7,8 +7,9 @@ export default function Header() {
         <Link href="/" className="brand">HR Starter Hub</Link>
         <nav>
           <Link href="/learn">เรียนรู้ HR</Link>
-          <Link href="/#steps">ขั้นตอน</Link>
-          <Link href="/#forms">ฟอร์ม</Link>
+          <Link href="/law">กฎหมายแรงงาน</Link>
+          <Link href="/tools">เครื่องมือคำนวณ</Link>
+          <Link href="/calendar">ปฏิทินงาน</Link>
           <Link href="/#ai">AI ช่วยงาน</Link>
           <Link href="/#links">ลิงก์</Link>
         </nav>
