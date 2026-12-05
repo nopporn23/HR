@@ -1,4 +1,5 @@
-import Hero3D from "../components/Hero3D";
+import Ico from "../components/Ico";
+import { HeroArt } from "../components/Art";
 import Footer from "../components/Footer";
 import Header from "../components/Header";
 import CopyButton from "../components/CopyButton";
@@ -23,7 +24,7 @@ export default function Home() {
               <a className="btn ghost" href="#ai">ลองใช้ AI</a>
             </div>
             </div>
-            <Hero3D />
+            <HeroArt />
           </div>
         </section>
 
@@ -37,7 +38,7 @@ export default function Home() {
               { h: "/calendar", i: "🗓️", t: "ปฏิทินงาน HR", d: "งานรายเดือน/รายปีที่ห้ามลืม" },
               { h: "/handbook", i: "📘", t: "คู่มือ HR", d: "ศัพท์ HR · สถานการณ์จริง · PDPA" },
             ].map((x) => (
-              <a key={x.h} href={x.h} className="card link"><span className="ico">{x.i}</span><strong>{x.t} →</strong><span>{x.d}</span></a>
+              <a key={x.h} href={x.h} className="card link"><Ico e={x.i} /><strong>{x.t} →</strong><span>{x.d}</span></a>
             ))}
           </div>
         </section>
@@ -48,7 +49,7 @@ export default function Home() {
           <ol className="timeline">
             {steps.map((s, i) => (
               <li key={s.t}>
-                <span className="num">{stepIcons[i]}</span>
+                <span className="num"><Ico e={stepIcons[i]} /></span>
                 <div><h3>{s.t}</h3><p>{s.d}</p></div>
               </li>
             ))}
@@ -63,7 +64,7 @@ export default function Home() {
           <div className="grid">
             {forms.map((f, i) => (
               <article className="card" key={f.name}>
-                <span className="ico">{formIcons[i]}</span>
+                <Ico e={formIcons[i]} />
                 <h3>{f.name}</h3>
                 <small>{f.use}</small>
                 <ul>{f.fields.map((x) => <li key={x}>{x}</li>)}</ul>
@@ -85,7 +86,7 @@ export default function Home() {
           <div className="grid">
             {prompts.map((p, i) => (
               <article className="card" key={p.title}>
-                <span className="ico">{promptIcons[i]}</span>
+                <Ico e={promptIcons[i]} />
                 <h3>{p.title}</h3>
                 <pre>{p.prompt}</pre>
                 <CopyButton text={p.prompt} />
@@ -98,11 +99,11 @@ export default function Home() {
           <h2>4. ลิงก์เว็บที่เกี่ยวข้อง</h2>
           {linkGroups.map((g) => (
             <div key={g.group} className="lg">
-              <h3 className="gh"><span className="ico sm">{groupIcons[g.group]}</span> {g.group}</h3>
+              <h3 className="gh"><Ico e={groupIcons[g.group]} sm /> {g.group}</h3>
               <div className="grid">
                 {g.links.map((l) => (
                   <a className="card link" key={l.u} href={l.u} target="_blank" rel="noopener noreferrer">
-                    <span className="ico">{linkIcons[l.n] ?? "🌐"}</span>
+                    <Ico e={linkIcons[l.n] ?? "🌐"} />
                     <strong>{l.n} ↗</strong>
                     <span>{l.d}</span>
                   </a>

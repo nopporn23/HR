@@ -1,4 +1,5 @@
 "use client";
+import Ico from "./Ico";
 import { useState } from "react";
 import { otPay, ssoContribution, service, severanceDays, severancePay, type WageType, type OtKind } from "../lib/calc";
 
@@ -18,7 +19,7 @@ function OtCalc() {
   const kindLabel = { weekday_ot: "OT วันทำงานปกติ (ม.61)", holiday_normal: "ทำงานวันหยุดในเวลาทำงานปกติ (ม.62)", holiday_ot: "OT ในวันหยุด (ม.63)" }[kind];
   return (
     <article className="card tool">
-      <span className="ico">⏰</span><h3>คำนวณ OT / ค่าทำงานวันหยุด</h3>
+      <Ico e="⏰" /><h3>คำนวณ OT / ค่าทำงานวันหยุด</h3>
       <Field label="ประเภทค่าจ้าง"><select value={type} onChange={(e) => setType(e.target.value as WageType)}><option value="monthly">รายเดือน</option><option value="daily">รายวัน</option></select></Field>
       <Field label={type === "monthly" ? "เงินเดือน (บาท)" : "ค่าจ้างต่อวัน (บาท)"}><input inputMode="decimal" value={wage} onChange={(e) => setWage(e.target.value)} /></Field>
       <Field label="ประเภทการทำงาน"><select value={kind} onChange={(e) => setKind(e.target.value as OtKind)}>
@@ -43,7 +44,7 @@ function SsoCalc() {
   const r = ssoContribution(num(wage), num(rate) / 100, num(floor), num(ceil));
   return (
     <article className="card tool">
-      <span className="ico">🛡️</span><h3>คำนวณเงินสมทบประกันสังคม (ม.33)</h3>
+      <Ico e="🛡️" /><h3>คำนวณเงินสมทบประกันสังคม (ม.33)</h3>
       <Field label="เงินเดือน/ค่าจ้างต่อเดือน (บาท)"><input inputMode="decimal" value={wage} onChange={(e) => setWage(e.target.value)} /></Field>
       <div className="row3">
         <Field label="อัตรา (%)"><input inputMode="decimal" value={rate} onChange={(e) => setRate(e.target.value)} /></Field>
@@ -69,7 +70,7 @@ function ServiceCalc() {
   const pay = severancePay(num(salary), days);
   return (
     <article className="card tool wide">
-      <span className="ico">📅</span><h3>อายุงาน · สิทธิพักร้อนขั้นต่ำ · ค่าชดเชยเลิกจ้าง (ม.118)</h3>
+      <Ico e="📅" /><h3>อายุงาน · สิทธิพักร้อนขั้นต่ำ · ค่าชดเชยเลิกจ้าง (ม.118)</h3>
       <div className="row3">
         <Field label="วันเริ่มงาน"><input type="date" value={start} onChange={(e) => setStart(e.target.value)} /></Field>
         <Field label="ถึงวันที่"><input type="date" value={end} onChange={(e) => setEnd(e.target.value)} /></Field>

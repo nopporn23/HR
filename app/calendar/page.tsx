@@ -10,7 +10,7 @@ function Rows({ rows }: { rows: typeof monthly }) {
     <div className="grid">
       {rows.map((r) => (
         <article className="card" key={r.task}>
-          <small>🗓️ {r.when}</small>
+          <small>{r.when}</small>
           <h3 style={{ marginTop: 4 }}>{r.task}</h3>
           <p className="mini"><b>หน่วยงาน:</b> {r.who}</p>
           <p className="mini">{r.note}</p>
@@ -27,7 +27,7 @@ export default function Cal() {
       <Header />
       <main>
         <section className="hero small"><div className="wrap">
-          <h1>ปฏิทินงาน HR ตลอดปี 🗓️</h1>
+          <h1>ปฏิทินงาน HR ตลอดปี</h1>
           <p>งานประจำเดือนและประจำปีที่ HR ไม่ควรลืม — ภาษี ประกันสังคม เงินทดแทน ประเมินผล</p>
         </div></section>
         <section className="wrap sec">

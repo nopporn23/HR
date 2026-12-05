@@ -1,3 +1,4 @@
+import Ico from "../../components/Ico";
 import type { Metadata } from "next";
 import Header from "../../components/Header";
 import Footer from "../../components/Footer";
@@ -14,7 +15,7 @@ export default function Handbook() {
       <Header />
       <main>
         <section className="hero small"><div className="wrap">
-          <h1>คู่มือ HR 📘</h1>
+          <h1>คู่มือ HR</h1>
           <p>ศัพท์ HR · สถานการณ์จริงพร้อมขั้นตอนจัดการ · PDPA สำหรับ HR</p>
           <div className="cta">
             <a className="btn" href="#glossary">ศัพท์ HR</a>
@@ -40,7 +41,7 @@ export default function Handbook() {
           <div className="grid">
             {cases.map((c) => (
               <article className="card" key={c.title}>
-                <span className="ico">{c.icon}</span>
+                <Ico e={c.icon} />
                 <h3>{c.title}</h3>
                 <ol className="steps">{c.steps.map((s) => <li key={s}>{s}</li>)}</ol>
                 <p className="mini casewarn">⚠ {c.warn}</p>
@@ -59,12 +60,12 @@ export default function Handbook() {
             {pdpa.data.map((d) => (<article className="card" key={d.k}><h3>{d.k}</h3><p className="mini">{d.ex}</p></article>))}
           </div>
           <div className="grid" style={{ marginTop: 16 }}>
-            <article className="card"><h3>✅ ควรทำ</h3><ul>{pdpa.dos.map((x) => <li key={x}>{x}</li>)}</ul></article>
-            <article className="card"><h3>❌ ไม่ควรทำ</h3><ul>{pdpa.donts.map((x) => <li key={x}>{x}</li>)}</ul></article>
+            <article className="card"><h3>ควรทำ</h3><ul>{pdpa.dos.map((x) => <li key={x}>{x}</li>)}</ul></article>
+            <article className="card"><h3>ไม่ควรทำ</h3><ul>{pdpa.donts.map((x) => <li key={x}>{x}</li>)}</ul></article>
             <article className="card"><h3>สิทธิของเจ้าของข้อมูล</h3><ul>{pdpa.rights.map((x) => <li key={x}>{x}</li>)}</ul></article>
           </div>
           <div className="warn" style={{ marginTop: 16 }}>
-            <strong>🚨 {pdpa.breach.t}</strong> <Tag v={pdpa.breach.v} />
+            <strong>{pdpa.breach.t}</strong> <Tag v={pdpa.breach.v} />
             <p style={{ margin: "6px 0 0" }}>{pdpa.breach.d}</p>
           </div>
           <p className="mini">{pdpa.bases}</p>

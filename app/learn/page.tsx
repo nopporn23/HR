@@ -1,3 +1,4 @@
+import Ico from "../../components/Ico";
 import type { Metadata } from "next";
 import Footer from "../../components/Footer";
 import Header from "../../components/Header";
@@ -43,7 +44,7 @@ export default function Learn() {
           <div className="grid">
             {hrTypes.map((t, i) => (
               <article className="card" key={t.name}>
-                <span className="ico">{hrTypeIcons[i]}</span>
+                <Ico e={hrTypeIcons[i]} />
                 <h3>{t.name}</h3>
                 <p className="mini"><b>หน้าที่:</b> {t.duty}</p>
                 <p className="mini"><b>ทักษะ:</b> {t.skill}</p>
@@ -62,7 +63,7 @@ export default function Learn() {
               <thead><tr><th>ขนาด (จำนวนพนักงาน)</th><th>ทีม HR ที่เหมาะ (ประมาณ)</th><th>ข้อแนะนำ</th></tr></thead>
               <tbody>
                 {sizes.map((s) => (
-                  <tr key={s.size}><td data-l="ขนาด"><b>{sizeIcons[sizes.indexOf(s)]} {s.size}</b></td><td data-l="ทีม HR">{s.team}</td><td data-l="ข้อแนะนำ">{s.tips}</td></tr>
+                  <tr key={s.size}><td data-l="ขนาด"><b><Ico e={sizeIcons[sizes.indexOf(s)]} sm /> {s.size}</b></td><td data-l="ทีม HR">{s.team}</td><td data-l="ข้อแนะนำ">{s.tips}</td></tr>
                 ))}
               </tbody>
             </table>

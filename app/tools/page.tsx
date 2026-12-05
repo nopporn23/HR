@@ -11,7 +11,7 @@ export default function Tools() {
       <Header />
       <main>
         <section className="hero small"><div className="wrap">
-          <h1>เครื่องมือคำนวณสำหรับ HR 🧮</h1>
+          <h1>เครื่องมือคำนวณสำหรับ HR</h1>
           <p>OT · ประกันสังคม · อายุงาน/พักร้อน · ค่าชดเชย — คำนวณในเครื่องคุณ ไม่ส่งข้อมูลไปที่ใด</p>
         </div></section>
         <section className="wrap sec">

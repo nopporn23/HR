@@ -1,3 +1,4 @@
+import Ico from "../../components/Ico";
 import type { Metadata } from "next";
 import Footer from "../../components/Footer";
 import Header from "../../components/Header";
@@ -11,7 +12,7 @@ export default function Law() {
       <Header />
       <main>
         <section className="hero small"><div className="wrap">
-          <h1>กฎหมายแรงงานพื้นฐาน ⚖️</h1>
+          <h1>กฎหมายแรงงานพื้นฐาน</h1>
           <p>สรุปสาระสำคัญของ พ.ร.บ.คุ้มครองแรงงาน พ.ศ. 2541 ที่ HR ใหม่ต้องรู้ — เวลาทำงาน วันหยุด การลา OT ค่าชดเชย ประกันสังคม</p>
         </div></section>
         <section className="wrap sec">
@@ -26,7 +27,7 @@ export default function Law() {
           <div className="grid">
             {lawTopics.map((tp) => (
               <article className="card" key={tp.title}>
-                <span className="ico">{tp.icon}</span>
+                <Ico e={tp.icon} />
                 <h3>{tp.title}</h3>
                 <ul className="lawlist">
                   {tp.items.map((it) => (
@@ -40,7 +41,7 @@ export default function Law() {
           <h3 className="sub">แหล่งอ้างอิงทางการ</h3>
           <div className="grid">
             {lawLinks.map((l) => (
-              <a key={l.u} className="card link" href={l.u} target="_blank" rel="noopener noreferrer"><span className="ico">🔗</span><strong>{l.n} ↗</strong></a>
+              <a key={l.u} className="card link" href={l.u} target="_blank" rel="noopener noreferrer"><Ico e="🔗" /><strong>{l.n} ↗</strong></a>
             ))}
           </div>
           <p className="muted" style={{ marginTop: 14 }}>ลองใช้ <a href="/tools">เครื่องมือคำนวณ</a> ประกอบการเรียนรู้</p>

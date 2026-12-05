@@ -9,7 +9,7 @@ export default function GlossarySearch({ items }: { items: G[] }) {
   const list = k ? items.filter((i) => (i.t + i.d).toLowerCase().includes(k)) : items;
   return (
     <>
-      <input className="search" placeholder="🔎 ค้นหาศัพท์ เช่น turnover, KPI, ทดลองงาน" value={q} onChange={(e) => setQ(e.target.value)} />
+      <input className="search" placeholder="ค้นหาศัพท์ เช่น turnover, KPI, ทดลองงาน" value={q} onChange={(e) => setQ(e.target.value)} />
       <div className="grid">
         {list.map((g) => (
           <article className="card" key={g.t}>
