@@ -38,6 +38,7 @@ export default function Home() {
               { h: "/foreign", i: "🌐", t: "แรงงานต่างด้าว", d: "เมียนมา ลาว กัมพูชา จีน" },
               { h: "/tools", i: "🧮", t: "เครื่องมือคำนวณ", d: "OT ประกันสังคม อายุงาน ค่าชดเชย" },
               { h: "/calendar", i: "🗓️", t: "ปฏิทินงาน HR", d: "งานรายเดือน/รายปีที่ห้ามลืม" },
+              { h: "/supplies", i: "🗂️", t: "ของใช้สำนักงาน HR", d: "แฟ้ม ที่ใส่บัตร ปากกา หนังสือ" },
               { h: "/handbook", i: "📘", t: "คู่มือ HR", d: "ศัพท์ HR · สถานการณ์จริง · PDPA" },
             ].map((x) => (
               <a key={x.h} href={x.h} className="card link"><Ico e={x.i} /><strong>{x.t} →</strong><span>{x.d}</span></a>

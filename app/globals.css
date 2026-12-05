@@ -160,3 +160,5 @@ td b .ico.sm{margin-bottom:0}
 .timeline h3 small{color:var(--soft);font-weight:400}
 .brand{white-space:nowrap;flex:none}
 .nav nav a{padding:7px 9px;font-size:14px;white-space:nowrap}
+.btn-shop{display:inline-block;margin-top:8px;padding:8px 16px;border:1px solid var(--blue);color:var(--blue);border-radius:8px;text-decoration:none;font-size:14.5px;font-weight:600;transition:background .15s,color .15s}
+.btn-shop:hover{background:var(--blue);color:#fff}
