@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import "./globals.css";
 import Effects from "../components/Effects";
+import FullscreenButton from "../components/FullscreenButton";
 import PwaInstall from "../components/PwaInstall";
 
 export const metadata: Metadata = {
@@ -17,7 +18,7 @@ export const viewport: Viewport = { themeColor: "#1a3a5c", width: "device-width"
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="th">
-      <body>{children}<Effects /><PwaInstall /></body>
+      <body>{children}<Effects /><FullscreenButton /><PwaInstall /></body>
     </html>
   );
 }
