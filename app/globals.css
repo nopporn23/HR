@@ -233,3 +233,4 @@ td b .ico.sm{margin-bottom:0}
 .btn-mini{font:inherit;font-size:13px;border:0;border-radius:6px;padding:4px 10px;margin-right:6px;cursor:pointer;color:#fff}
 .btn-mini.ok{background:#1e8449}.btn-mini.bad{background:#b3261e}
 .acts{display:flex;gap:6px}.acts form{margin:0}
+.dbtest{display:grid;gap:10px;margin:10px 0}
