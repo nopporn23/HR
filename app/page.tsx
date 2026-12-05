@@ -1,20 +1,11 @@
+import Header from "../components/Header";
 import CopyButton from "../components/CopyButton";
 import { steps, forms, prompts, aiRules, linkGroups } from "../lib/content";
 
 export default function Home() {
   return (
     <>
-      <header className="nav">
-        <div className="wrap nav-in">
-          <strong>HR Starter Hub</strong>
-          <nav>
-            <a href="#steps">ขั้นตอน</a>
-            <a href="#forms">ฟอร์ม</a>
-            <a href="#ai">AI ช่วยงาน</a>
-            <a href="#links">ลิงก์</a>
-          </nav>
-        </div>
-      </header>
+      <Header />
 
       <main>
         <section className="hero">
@@ -22,7 +13,8 @@ export default function Home() {
             <h1>เริ่มงาน HR ได้ในหน้าเดียว</h1>
             <p>ตัวอย่างฟอร์ม ขั้นตอนการทำงานแบบง่าย วิธีใช้ AI ช่วยงาน และลิงก์เว็บที่ต้องใช้บ่อย — เปิดใช้ได้ทุกคน ไม่ต้องล็อกอิน</p>
             <div className="cta">
-              <a className="btn" href="#steps">ดูขั้นตอนทำงาน</a>
+              <a className="btn" href="/learn">เรียนรู้ HR เบื้องต้น</a>
+              <a className="btn ghost" href="#steps">ดูขั้นตอนทำงาน</a>
               <a className="btn ghost" href="#ai">ลองใช้ AI</a>
             </div>
           </div>

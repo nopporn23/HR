@@ -1,0 +1,75 @@
+import type { Metadata } from "next";
+import Header from "../../components/Header";
+import { whatIsHr, hrTypes, sizes, factors } from "../../lib/learn";
+
+export const metadata: Metadata = { title: "เรียนรู้ HR — HR Starter Hub" };
+
+export default function Learn() {
+  return (
+    <>
+      <Header />
+      <main>
+        <section className="hero small">
+          <div className="wrap">
+            <h1>เรียนรู้พื้นฐาน HR</h1>
+            <p>HR คืออะไร · HR มีกี่ประเภท · แต่ละตำแหน่งทำอะไร · บริษัทขนาดไหนควรมี HR กี่คน</p>
+            <div className="cta">
+              <a className="btn" href="#what">HR คืออะไร</a>
+              <a className="btn ghost" href="#types">ประเภท HR</a>
+              <a className="btn ghost" href="#size">ขนาดบริษัท</a>
+            </div>
+          </div>
+        </section>
+
+        <section id="what" className="wrap sec">
+          <h2>1. HR คืออะไร</h2>
+          <div className="card"><p style={{ margin: 0 }}>{whatIsHr.def}</p></div>
+          <h3 className="sub">วงจรงาน HR (Employee Lifecycle)</h3>
+          <ol className="chips">
+            {whatIsHr.cycle.map((c, i) => <li key={c}><b>{i + 1}</b> {c}</li>)}
+          </ol>
+          <h3 className="sub">เป้าหมายของ HR</h3>
+          <ul className="plain">{whatIsHr.goals.map((g) => <li key={g}>{g}</li>)}</ul>
+        </section>
+
+        <section id="types" className="wrap sec">
+          <h2>2. ประเภท HR และหน้าที่</h2>
+          <div className="grid">
+            {hrTypes.map((t) => (
+              <article className="card" key={t.name}>
+                <h3>{t.name}</h3>
+                <p className="mini"><b>หน้าที่:</b> {t.duty}</p>
+                <p className="mini"><b>ทักษะ:</b> {t.skill}</p>
+                <small>พบใน: {t.where}</small>
+              </article>
+            ))}
+          </div>
+          <p className="note">⚠ ความปลอดภัย: ในโรงงาน HR ต้องทำงานร่วมกับเจ้าหน้าที่ความปลอดภัย (จป.) เช่น Safety Induction พนักงานใหม่ และการตรวจสุขภาพตามความเสี่ยงของงาน</p>
+        </section>
+
+        <section id="size" className="wrap sec">
+          <h2>3. ขนาดบริษัท กับโครงสร้าง HR</h2>
+          <div className="tablewrap">
+            <table>
+              <thead><tr><th>ขนาด (จำนวนพนักงาน)</th><th>ทีม HR ที่เหมาะ (ประมาณ)</th><th>ข้อแนะนำ</th></tr></thead>
+              <tbody>
+                {sizes.map((s) => (
+                  <tr key={s.size}><td data-l="ขนาด"><b>{s.size}</b></td><td data-l="ทีม HR">{s.team}</td><td data-l="ข้อแนะนำ">{s.tips}</td></tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+          <div className="card" style={{ marginTop: 14 }}>
+            <h3>กฎคร่าวๆ (Rule of thumb)</h3>
+            <p className="mini">จำนวน HR ≈ จำนวนพนักงาน ÷ 100 (อัตราส่วนประมาณ HR 1 : พนักงาน 100 คน)</p>
+            <p className="mini">ตัวอย่าง: 200 คน ≈ 2 HR · 500 คน ≈ 5 HR · 1,000 คน ≈ 10 HR</p>
+            <small>* เป็นค่าประมาณ/ข้อเสนอแนะ ไม่ใช่มาตรฐานตามกฎหมาย — ในทางปฏิบัติช่วงที่ใช้กันมักอยู่ราว 1:60 ถึง 1:150 ขึ้นกับลักษณะธุรกิจ</small>
+          </div>
+          <h3 className="sub">ปัจจัยที่ทำให้ต้องการ HR มากหรือน้อยกว่ากฎข้างต้น</h3>
+          <ul className="plain">{factors.map((f) => <li key={f}>{f}</li>)}</ul>
+        </section>
+      </main>
+      <footer className="foot"><div className="wrap">HR Starter Hub · เนื้อหาเพื่อการเรียนรู้เบื้องต้น ควรตรวจสอบกฎหมายแรงงานล่าสุดก่อนใช้จริง</div></footer>
+    </>
+  );
+}
