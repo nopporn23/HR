@@ -2,7 +2,8 @@ import Ico from "../../components/Ico";
 import type { Metadata } from "next";
 import Footer from "../../components/Footer";
 import Header from "../../components/Header";
-import { TeamArt, GrowthArt } from "../../components/Art";
+import Iso3D from "../../components/Iso3D";
+import { GrowthArt } from "../../components/Art";
 import { hrTypeIcons, sizeIcons } from "../../lib/icons";
 import { whatIsHr, hrTypes, sizes, factors } from "../../lib/learn";
 
@@ -25,7 +26,7 @@ export default function Learn() {
               <a className="btn ghost" href="/career">เส้นทาง & JD</a>
             </div>
             </div>
-            <div className="hero-art"><TeamArt /></div>
+            <Iso3D />
           </div>
         </section>
 

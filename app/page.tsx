@@ -1,5 +1,5 @@
 import Ico from "../components/Ico";
-import { HeroArt } from "../components/Art";
+import Iso3D from "../components/Iso3D";
 import Footer from "../components/Footer";
 import Header from "../components/Header";
 import CopyButton from "../components/CopyButton";
@@ -24,7 +24,7 @@ export default function Home() {
               <a className="btn ghost" href="#ai">ลองใช้ AI</a>
             </div>
             </div>
-            <HeroArt />
+            <Iso3D />
           </div>
         </section>
 
