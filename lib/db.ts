@@ -7,10 +7,11 @@ export function getPool(): Pool | null {
   const url = process.env.DATABASE_URL;
   if (!url) return null;
   if (!g._pgPool) {
+    const local = /railway\.internal|@(localhost|127\.0\.0\.1)[:/]/.test(url);
     g._pgPool = new Pool({
       connectionString: url,
-      // Railway public proxy ต้องใช้ SSL; internal network (*.railway.internal) ไม่ต้อง
-      ssl: url.includes("railway.internal") ? false : { rejectUnauthorized: false },
+      // Railway public proxy ต้องใช้ SSL; internal network และ localhost ไม่ต้อง
+      ssl: local ? false : { rejectUnauthorized: false },
       max: 5,
     });
   }

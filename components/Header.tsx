@@ -1,4 +1,5 @@
 import Link from "next/link";
+import AuthLink from "./AuthLink";
 
 export default function Header() {
   return (
@@ -15,6 +16,7 @@ export default function Header() {
           <Link href="/supplies">ของใช้ HR</Link>
           <Link href="/handbook">คู่มือ HR</Link>
           <Link href="/#links">ลิงก์</Link>
+          <AuthLink />
         </nav>
       </div>
     </header>
