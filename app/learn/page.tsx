@@ -22,6 +22,7 @@ export default function Learn() {
               <a className="btn" href="#what">HR คืออะไร</a>
               <a className="btn ghost" href="#types">ประเภท HR</a>
               <a className="btn ghost" href="#size">ขนาดบริษัท</a>
+              <a className="btn ghost" href="/career">เส้นทาง & JD</a>
             </div>
             </div>
             <div className="hero-art"><TeamArt /></div>

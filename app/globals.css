@@ -144,3 +144,19 @@ td b .ico.sm{margin-bottom:0}
 .warn.urgent{background:#fdecec;border-color:#efb7b7;border-left-color:#c0392b;color:#7a1f1f}
 .warn.urgent strong{color:#5c1414}
 .card.lawlist{padding:6px 20px!important;margin:0}
+
+/* JD */
+.jdlist{display:flex;flex-direction:column;gap:14px}
+.card.jd{padding:0}
+.card.jd summary{cursor:pointer;padding:16px 20px;list-style:none;display:flex;align-items:center;gap:10px}
+.card.jd summary::-webkit-details-marker{display:none}
+.card.jd summary::after{content:"+";margin-left:auto;color:var(--blue);font-size:22px;line-height:1}
+.card.jd[open] summary::after{content:"–"}
+.card.jd>.mini{padding:0 20px}
+.jdcols{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px;padding:6px 20px 20px}
+.jdcols h4{margin:8px 0 4px;font-size:14px;color:var(--blue);text-transform:none}
+.jdcols ul{margin:0;padding-left:18px;font-size:15px;color:#3b4a5a}
+.jdcols li{margin-bottom:4px}
+.timeline h3 small{color:var(--soft);font-weight:400}
+.brand{white-space:nowrap;flex:none}
+.nav nav a{padding:7px 9px;font-size:14px;white-space:nowrap}
