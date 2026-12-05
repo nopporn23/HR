@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import "./globals.css";
+import Effects from "../components/Effects";
 
 export const metadata: Metadata = {
   title: "HR Starter Hub — คู่มือเริ่มงานสำหรับ HR",
@@ -9,7 +10,7 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="th">
-      <body>{children}</body>
+      <body>{children}<Effects /></body>
     </html>
   );
 }

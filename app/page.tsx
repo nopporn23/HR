@@ -1,3 +1,4 @@
+import Hero3D from "../components/Hero3D";
 import Header from "../components/Header";
 import CopyButton from "../components/CopyButton";
 import { steps, forms, prompts, aiRules, linkGroups } from "../lib/content";
@@ -9,7 +10,8 @@ export default function Home() {
 
       <main>
         <section className="hero">
-          <div className="wrap">
+          <div className="wrap hero-grid">
+            <div>
             <h1>เริ่มงาน HR ได้ในหน้าเดียว</h1>
             <p>ตัวอย่างฟอร์ม ขั้นตอนการทำงานแบบง่าย วิธีใช้ AI ช่วยงาน และลิงก์เว็บที่ต้องใช้บ่อย — เปิดใช้ได้ทุกคน ไม่ต้องล็อกอิน</p>
             <div className="cta">
@@ -17,6 +19,8 @@ export default function Home() {
               <a className="btn ghost" href="#steps">ดูขั้นตอนทำงาน</a>
               <a className="btn ghost" href="#ai">ลองใช้ AI</a>
             </div>
+            </div>
+            <Hero3D />
           </div>
         </section>
 
