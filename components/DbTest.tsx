@@ -1,10 +1,11 @@
 "use client";
 import { useState } from "react";
 
-type R = { ok?: boolean; db?: string; env_set?: boolean; users_table?: boolean; code?: string };
+type R = { source?: string | null; ok?: boolean; db?: string; env_set?: boolean; users_table?: boolean; code?: string };
 
 const HINT: Record<string, string> = {
   "not-configured": "เว็บยังไม่เห็น DATABASE_URL — ตรวจ Variables ของ service HR แล้ว Deploy ใหม่",
+  UNRESOLVED_REF: "ค่าตัวแปรยังเป็นข้อความ ${{...}} ที่ Railway ไม่แปลงให้ — ชื่อ service/ตัวแปรใน reference ไม่ตรง ให้คัดลอกจากปุ่ม Connect ของ Postgres",
   ENOTFOUND: "หาโฮสต์ฐานข้อมูลไม่เจอ — ตรวจชื่อ service ใน ${{Postgres.DATABASE_URL}}",
   ECONNREFUSED: "ต่อไม่ติด — Postgres อาจยังไม่ Online",
   "28P01": "รหัสผ่านฐานข้อมูลไม่ตรง",
@@ -20,7 +21,7 @@ export default function DbTest() {
     catch { setR({ ok: false, db: "error", code: "NETWORK" }); }
     setBusy(false);
   }
-  const key = r?.db === "not-configured" ? "not-configured" : r?.code ?? "";
+  const key = r?.code ?? (r?.db === "not-configured" ? "not-configured" : "");
   return (
     <div className="dbtest">
       <button type="button" className="btn-ghost" onClick={run} disabled={busy}>{busy ? "กำลังทดสอบ…" : "ทดสอบเชื่อมต่อฐานข้อมูล"}</button>
