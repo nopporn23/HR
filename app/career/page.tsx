@@ -78,6 +78,7 @@ export default function Career() {
 
         <section id="jd" className="wrap sec">
           <h2>5. ตัวอย่าง Job Description ของ HR แต่ละสายงาน</h2>
+          <p className="muted">ดู KPI รายละเอียดและแผนงานประจำปีของแต่ละสายงานได้ที่หน้า <a href="/kpi">KPI/แผนงาน</a></p>
           <div className="jdlist">
             {jds.map((j, i) => (
               <details key={j.title} className="card jd" open={i === 0}>

@@ -9,6 +9,7 @@ export default function Header() {
         <nav>
           <Link href="/learn">เรียนรู้ HR</Link>
           <Link href="/career">เส้นทาง HR</Link>
+          <Link href="/kpi">KPI/แผนงาน</Link>
           <Link href="/law">กฎหมายแรงงาน</Link>
           <Link href="/foreign">แรงงานต่างด้าว</Link>
           <Link href="/tools">เครื่องมือ</Link>
