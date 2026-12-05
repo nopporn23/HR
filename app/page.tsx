@@ -1,4 +1,5 @@
 import Hero3D from "../components/Hero3D";
+import Footer from "../components/Footer";
 import Header from "../components/Header";
 import CopyButton from "../components/CopyButton";
 import { TeamArt, AiArt } from "../components/Art";
@@ -112,7 +113,7 @@ export default function Home() {
         </section>
       </main>
 
-      <footer className="foot"><div className="wrap">HR Starter Hub · เวอร์ชันเริ่มต้น</div></footer>
+      <Footer />
     </>
   );
 }

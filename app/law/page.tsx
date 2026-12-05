@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Footer from "../../components/Footer";
 import Header from "../../components/Header";
 import { lawTopics, lawLinks } from "../../lib/law";
 
@@ -45,7 +46,7 @@ export default function Law() {
           <p className="muted" style={{ marginTop: 14 }}>ลองใช้ <a href="/tools">เครื่องมือคำนวณ</a> ประกอบการเรียนรู้</p>
         </section>
       </main>
-      <footer className="foot"><div className="wrap">HR Starter Hub · เนื้อหาเพื่อการเรียนรู้เบื้องต้น</div></footer>
+      <Footer />
     </>
   );
 }

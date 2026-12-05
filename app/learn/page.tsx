@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Footer from "../../components/Footer";
 import Header from "../../components/Header";
 import { TeamArt, GrowthArt } from "../../components/Art";
 import { hrTypeIcons, sizeIcons } from "../../lib/icons";
@@ -76,7 +77,7 @@ export default function Learn() {
           <ul className="plain">{factors.map((f) => <li key={f}>{f}</li>)}</ul>
         </section>
       </main>
-      <footer className="foot"><div className="wrap">HR Starter Hub · เนื้อหาเพื่อการเรียนรู้เบื้องต้น ควรตรวจสอบกฎหมายแรงงานล่าสุดก่อนใช้จริง</div></footer>
+      <Footer />
     </>
   );
 }

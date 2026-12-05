@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Footer from "../../components/Footer";
 import Header from "../../components/Header";
 import { monthly, yearly } from "../../lib/calendar";
 
@@ -40,7 +41,7 @@ export default function Cal() {
           <Rows rows={yearly} />
         </section>
       </main>
-      <footer className="foot"><div className="wrap">HR Starter Hub · ปฏิทินงานเบื้องต้น</div></footer>
+      <Footer />
     </>
   );
 }
