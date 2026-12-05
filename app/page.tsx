@@ -35,6 +35,7 @@ export default function Home() {
               { h: "/law", i: "⚖️", t: "กฎหมายแรงงานพื้นฐาน", d: "เวลาทำงาน วันหยุด การลา OT ค่าชดเชย" },
               { h: "/tools", i: "🧮", t: "เครื่องมือคำนวณ", d: "OT ประกันสังคม อายุงาน ค่าชดเชย" },
               { h: "/calendar", i: "🗓️", t: "ปฏิทินงาน HR", d: "งานรายเดือน/รายปีที่ห้ามลืม" },
+              { h: "/handbook", i: "📘", t: "คู่มือ HR", d: "ศัพท์ HR · สถานการณ์จริง · PDPA" },
             ].map((x) => (
               <a key={x.h} href={x.h} className="card link"><span className="ico">{x.i}</span><strong>{x.t} →</strong><span>{x.d}</span></a>
             ))}

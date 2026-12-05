@@ -10,6 +10,7 @@ export default function Header() {
           <Link href="/law">กฎหมายแรงงาน</Link>
           <Link href="/tools">เครื่องมือคำนวณ</Link>
           <Link href="/calendar">ปฏิทินงาน</Link>
+          <Link href="/handbook">คู่มือ HR</Link>
           <Link href="/#ai">AI ช่วยงาน</Link>
           <Link href="/#links">ลิงก์</Link>
         </nav>
