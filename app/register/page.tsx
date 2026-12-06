@@ -1,7 +1,6 @@
 import Link from "next/link";
 import Header from "../../components/Header";
 import Footer from "../../components/Footer";
-import DbTest from "../../components/DbTest";
 import GoogleButton from "../../components/GoogleButton";
 import { RegisterForm } from "../../components/AuthForms";
 
@@ -17,7 +16,6 @@ export default function Page() {
           <p className="muted">กรอกข้อมูลเท่าที่จำเป็น ผู้ดูแลระบบจะตรวจสอบและอนุมัติก่อนเข้าใช้งาน</p>
           <RegisterForm />
           <GoogleButton mode="register" />
-          <details className="setup"><summary>ตรวจสอบระบบ (สำหรับผู้ดูแล)</summary><DbTest /></details>
           <p className="muted small">มีบัญชีแล้ว? <Link href="/login">เข้าสู่ระบบ</Link></p>
         </div>
         <div className="card authcard" id="privacy">

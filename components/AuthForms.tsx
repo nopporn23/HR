@@ -31,9 +31,6 @@ export function RegisterForm() {
       <label className="fld"><span>รหัสผ่าน (อย่างน้อย 10 ตัวอักษร)</span><input name="password" type="password" autoComplete="new-password" required minLength={10} maxLength={128} /></label>
       <label className="fld"><span>ยืนยันรหัสผ่าน</span><input name="password2" type="password" autoComplete="new-password" required minLength={10} maxLength={128} /></label>
       <input name="website" tabIndex={-1} autoComplete="off" className="hp" aria-hidden="true" />
-      <details className="setup"><summary>รหัสตั้งค่าผู้ดูแลระบบ (เฉพาะผู้ติดตั้งระบบ)</summary>
-        <label className="fld"><input name="setup" type="password" autoComplete="off" /></label>
-      </details>
       <label className="chk"><input type="checkbox" name="consent" /> <span>ข้าพเจ้าได้อ่านและยอมรับ<a href="#privacy"> ประกาศความเป็นส่วนตัว </a>ด้านล่าง</span></label>
       <Msg s={s} />
       <button className="btn-solid" disabled={pending}>{pending ? "กำลังส่ง…" : "ส่งคำขอลงทะเบียน"}</button>

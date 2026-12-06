@@ -4,7 +4,6 @@ import { revalidatePath } from "next/cache";
 import { headers } from "next/headers";
 import { deviceLabel } from "../../lib/ua";
 import { purgeOld } from "../../lib/history";
-import { timingSafeEqual } from "node:crypto";
 import { getPool } from "../../lib/db";
 import { ensureSchema, hashPassword, verifyPassword, DUMMY_HASH, createSession, destroySession, getUser, audit, CONSENT_VERSION, MAX_FAILED, LOCK_MINUTES } from "../../lib/auth";
 
@@ -15,11 +14,6 @@ const s = (v: FormDataEntryValue | null, max = 300) => (typeof v === "string" ? 
 const device = async () => deviceLabel((await headers()).get("user-agent"));
 const NO_DB = { error: "ระบบฐานข้อมูลยังไม่ได้ตั้งค่า กรุณาติดต่อผู้ดูแลระบบ" };
 
-function safeEq(a: string, b: string) {
-  const x = Buffer.from(a), y = Buffer.from(b);
-  return x.length === y.length && timingSafeEqual(x, y);
-}
-
 export async function registerAction(_: FormState, fd: FormData): Promise<FormState> {
   if (!getPool()) return NO_DB;
   if (s(fd.get("website"))) return { ok: true, message: "ส่งคำขอลงทะเบียนแล้ว" }; // honeypot
@@ -27,7 +21,6 @@ export async function registerAction(_: FormState, fd: FormData): Promise<FormSt
   const email = s(fd.get("email"), 254).toLowerCase();
   const pw = typeof fd.get("password") === "string" ? (fd.get("password") as string) : "";
   const pw2 = typeof fd.get("password2") === "string" ? (fd.get("password2") as string) : "";
-  const setup = s(fd.get("setup"), 200);
 
   if (name.length < 2) return { error: "กรุณากรอกชื่อ-นามสกุล" };
   if (!EMAIL_RE.test(email)) return { error: "รูปแบบอีเมลไม่ถูกต้อง" };
@@ -44,13 +37,7 @@ export async function registerAction(_: FormState, fd: FormData): Promise<FormSt
     const pending = await pool.query("SELECT count(*)::int AS n FROM users WHERE status='pending'");
     if (pending.rows[0].n >= 200) return { error: "มีคำขอรออนุมัติจำนวนมาก กรุณาลองใหม่ภายหลัง" };
 
-    // ผู้ดูแลคนแรก: ต้องมีรหัสตั้งค่า (ADMIN_SETUP_CODE) และยังไม่มีผู้ดูแลในระบบ
-    let role = "user", status = "pending";
-    const code = process.env.ADMIN_SETUP_CODE;
-    if (code && setup && safeEq(setup, code)) {
-      const a = await pool.query("SELECT 1 FROM users WHERE role='admin' LIMIT 1");
-      if (a.rowCount === 0) { role = "admin"; status = "active"; }
-    }
+    const role = "user", status = "pending";
     const hash = await hashPassword(pw);
     const r = await pool.query(
       `INSERT INTO users(email,name,password_hash,role,status,consent_version)
