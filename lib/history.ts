@@ -9,6 +9,7 @@ export const EVENT_LABEL: Record<string, { t: string; k: "ok" | "bad" | "info" }
   register: { t: "ลงทะเบียน", k: "info" },
   approve: { t: "แอดมินอนุมัติบัญชี", k: "ok" },
   disable: { t: "แอดมินระงับบัญชี", k: "bad" },
+  announce: { t: "แอดมินประกาศข่าวสาร", k: "info" },
   delete_account: { t: "ลบบัญชี", k: "bad" },
 };
 

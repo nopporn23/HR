@@ -1,5 +1,6 @@
 "use server";
 import { redirect } from "next/navigation";
+import { revalidatePath } from "next/cache";
 import { headers } from "next/headers";
 import { deviceLabel } from "../../lib/ua";
 import { purgeOld } from "../../lib/history";
@@ -123,6 +124,41 @@ export async function deleteAccountAction(_: FormState, fd: FormData): Promise<F
   await audit("delete_account", null, null);
   await destroySession();
   redirect("/?deleted=1");
+}
+
+export async function postAnnouncementAction(_: FormState, fd: FormData): Promise<FormState> {
+  const admin = await getUser();
+  if (!admin || admin.role !== "admin") redirect("/login");
+  const title = s(fd.get("title"), 120);
+  const body = typeof fd.get("body") === "string" ? (fd.get("body") as string).trim().slice(0, 2000) : "";
+  const kind = s(fd.get("kind"), 20);
+  if (title.length < 3) return { error: "กรุณากรอกหัวข้ออย่างน้อย 3 ตัวอักษร" };
+  if (body.length < 3) return { error: "กรุณากรอกรายละเอียด" };
+  if (!["update", "maintenance", "important", "info"].includes(kind)) return { error: "ประเภทไม่ถูกต้อง" };
+  const pool = getPool()!;
+  await ensureSchema();
+  const n = await pool.query("SELECT count(*)::int AS n FROM announcements");
+  if (n.rows[0].n >= 500) return { error: "มีประกาศมากเกินไป กรุณาลบประกาศเก่าก่อน" };
+  await pool.query("INSERT INTO announcements(kind,title,body,created_by) VALUES ($1,$2,$3,$4)", [kind, title, body, admin.id]);
+  await audit("announce", admin.id, null, title.slice(0, 60));
+  revalidatePath("/news");
+  return { ok: true, message: "ประกาศแล้ว — ผู้ใช้จะเห็นจุดแจ้งเตือนที่รูประฆัง" };
+}
+
+export async function deleteAnnouncementAction(fd: FormData) {
+  const admin = await getUser();
+  if (!admin || admin.role !== "admin") redirect("/login");
+  const id = s(fd.get("id"), 20);
+  if (!/^\d+$/.test(id)) return;
+  await getPool()!.query("DELETE FROM announcements WHERE id=$1", [id]);
+  revalidatePath("/news");
+  redirect("/admin/announcements");
+}
+
+export async function markSeenAction() {
+  const u = await getUser();
+  if (!u) return;
+  await getPool()!.query("UPDATE users SET notif_seen_at=now() WHERE id=$1", [u.id]);
 }
 
 export async function setStatusAction(fd: FormData) {

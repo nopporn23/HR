@@ -28,7 +28,7 @@ export default async function Page() {
             <span className={"rolebadge " + u.role}>{u.role === "admin" ? "ผู้ดูแลระบบ" : "ผู้ใช้ทั่วไป"}</span>
           </div>
           <div className="pacts">
-            {u.role === "admin" && <><Link href="/admin/users" className="btn-solid">จัดการผู้ใช้</Link><Link href="/admin/history" className="btn-ghost">ประวัติทั้งระบบ</Link></>}
+            {u.role === "admin" && <><Link href="/admin/users" className="btn-solid">จัดการผู้ใช้</Link><Link href="/admin/announcements" className="btn-ghost">ประกาศข่าวสาร</Link><Link href="/admin/history" className="btn-ghost">ประวัติทั้งระบบ</Link></>}
             <form action={logoutAction}><button className="btn-ghost">ออกจากระบบ</button></form>
           </div>
         </section>

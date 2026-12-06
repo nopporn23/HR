@@ -1,6 +1,6 @@
 "use client";
 import { useActionState } from "react";
-import { registerAction, loginAction, deleteAccountAction, type FormState } from "../app/auth/actions";
+import { registerAction, loginAction, deleteAccountAction, postAnnouncementAction, type FormState } from "../app/auth/actions";
 
 function Msg({ s }: { s: FormState }) {
   if (!s) return null;
@@ -48,6 +48,24 @@ export function DeleteForm() {
       <label className="fld"><span>ยืนยันด้วยรหัสผ่าน</span><input name="password" type="password" autoComplete="current-password" required /></label>
       <Msg s={s} />
       <button className="btn-danger" disabled={pending} onClick={(e) => { if (!confirm("ยืนยันลบบัญชีถาวร? ไม่สามารถกู้คืนได้")) e.preventDefault(); }}>ลบบัญชีของฉัน</button>
+    </form>
+  );
+}
+
+export function AnnounceForm() {
+  const [s, act, pending] = useActionState(postAnnouncementAction, null);
+  return (
+    <form action={act} className="authform">
+      <label className="fld"><span>ประเภท</span>
+        <select name="kind" defaultValue="update">
+          <option value="update">อัปเดตระบบ</option><option value="maintenance">ปิดปรับปรุง</option>
+          <option value="important">สำคัญ</option><option value="info">ทั่วไป</option>
+        </select></label>
+      <label className="fld"><span>หัวข้อ</span><input name="title" required maxLength={120} /></label>
+      <label className="fld"><span>รายละเอียด</span><textarea name="body" required rows={5} maxLength={2000} /></label>
+      <p className="muted small">⚠ ประกาศนี้ผู้ใช้ทุกคนเห็น (และหน้า /news เปิดดูได้โดยไม่ต้อง login) — ห้ามใส่ข้อมูลส่วนบุคคลหรือข้อมูลภายในบริษัท</p>
+      <Msg s={s} />
+      <button className="btn-solid" disabled={pending}>{pending ? "กำลังประกาศ…" : "ประกาศ"}</button>
     </form>
   );
 }

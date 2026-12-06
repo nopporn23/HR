@@ -71,6 +71,16 @@ export function ensureSchema(): Promise<void> {
           detail text
         );
         ALTER TABLE audit_log ADD COLUMN IF NOT EXISTS detail text;
+        ALTER TABLE users ADD COLUMN IF NOT EXISTS notif_seen_at timestamptz NOT NULL DEFAULT now();
+        CREATE TABLE IF NOT EXISTS announcements (
+          id bigserial PRIMARY KEY,
+          kind text NOT NULL DEFAULT 'update' CHECK (kind IN ('update','maintenance','important','info')),
+          title text NOT NULL,
+          body text NOT NULL,
+          created_by uuid,
+          created_at timestamptz NOT NULL DEFAULT now()
+        );
+        CREATE INDEX IF NOT EXISTS announcements_at ON announcements(created_at DESC);
         CREATE INDEX IF NOT EXISTS audit_actor_at ON audit_log(actor_id, at DESC);
       `);
     } finally {
