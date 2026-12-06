@@ -58,6 +58,11 @@ export default function ManpowerPlanner() {
           <li>⚠ ใส่เฉพาะตัวเลขรวมของตำแหน่ง (จำนวนคน ค่าเฉลี่ย) <b>ห้ามใส่ชื่อ/เงินเดือนรายบุคคล</b> ข้อมูลที่กรอกเก็บในเครื่องของคุณเท่านั้น (ไม่ส่งขึ้นเซิร์ฟเวอร์) ใช้เครื่องส่วนตัวหรือกด “ล้างข้อมูล” เมื่อใช้เครื่องสาธารณะ</li>
         </ul></div>
 
+        <div className="mactions" style={{ margin: "14px 0" }}>
+          <button className="btn-solid" onClick={() => setRows(sampleRows())}>✨ ใส่ข้อมูลตัวอย่าง (ลองดูผลทันที)</button>
+          <button className="btn-ghost" onClick={() => setRows([emptyRow()])}>เริ่มกรอกเอง (ล้างตาราง)</button>
+        </div>
+
         <h2>1. ตั้งค่าสมมติฐาน</h2>
         <div className="card">
           <div className="mgrid">
