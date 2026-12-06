@@ -313,3 +313,8 @@ td b .ico.sm{margin-bottom:0}
 .annrow form{margin:0}
 .fld select,.fld textarea{font:inherit;font-weight:400;padding:10px 12px;border:1px solid #c9d6e3;border-radius:8px;background:#fff}
 .fld textarea{resize:vertical}
+
+/* ---------- google sign-in ---------- */
+.gbox{display:grid;gap:10px;margin:6px 0 4px;padding-top:14px;border-top:1px dashed #c9d6e3}
+.gbtn{display:flex;align-items:center;justify-content:center;gap:10px;font:inherit;font-weight:600;padding:10px 18px;border-radius:8px;border:1px solid #c9d6e3;background:#fff;color:#1f2d3d;cursor:pointer}
+.gbtn:hover:not(:disabled){background:#f6f8fb}.gbtn:disabled{opacity:.55;cursor:not-allowed}

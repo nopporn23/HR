@@ -63,7 +63,7 @@ export default async function Page() {
         <details className="card dangerzone">
           <summary>ลบบัญชีและข้อมูลของฉัน (PDPA)</summary>
           <p className="muted small">⚠ การลบเป็นถาวร ข้อมูลส่วนตัว เซสชัน และประวัติการเข้าใช้งานทั้งหมดของคุณจะถูกลบ</p>
-          <DeleteForm />
+          <DeleteForm hasPassword={u.has_password} />
         </details>
       </main>
       <Footer />

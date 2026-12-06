@@ -11,7 +11,7 @@ const SESSION_DAYS = 7;
 export const MAX_FAILED = 5;
 export const LOCK_MINUTES = 15;
 
-export type User = { id: string; email: string; name: string; role: "user" | "admin"; status: "pending" | "active" | "disabled"; created_at: Date };
+export type User = { id: string; email: string; name: string; has_password: boolean; role: "user" | "admin"; status: "pending" | "active" | "disabled"; created_at: Date };
 
 /* ---------- password (scrypt, ไม่ใช้ไลบรารีภายนอก) ---------- */
 export async function hashPassword(pw: string): Promise<string> {
@@ -72,6 +72,8 @@ export function ensureSchema(): Promise<void> {
         );
         ALTER TABLE audit_log ADD COLUMN IF NOT EXISTS detail text;
         ALTER TABLE users ADD COLUMN IF NOT EXISTS notif_seen_at timestamptz NOT NULL DEFAULT now();
+        ALTER TABLE users ADD COLUMN IF NOT EXISTS google_sub text;
+        CREATE UNIQUE INDEX IF NOT EXISTS users_google_sub ON users(google_sub) WHERE google_sub IS NOT NULL;
         CREATE TABLE IF NOT EXISTS announcements (
           id bigserial PRIMARY KEY,
           kind text NOT NULL DEFAULT 'update' CHECK (kind IN ('update','maintenance','important','info')),
@@ -124,7 +126,7 @@ export async function getUser(): Promise<User | null> {
   try {
     await ensureSchema();
     const r = await pool.query(
-      `SELECT u.id,u.email,u.name,u.role,u.status,u.created_at
+      `SELECT u.id,u.email,u.name,u.role,u.status,u.created_at,(u.password_hash NOT LIKE 'oauth$%') AS has_password
        FROM sessions s JOIN users u ON u.id=s.user_id
        WHERE s.token_hash=$1 AND s.expires_at>now() AND u.status='active'`, [sha(token)]);
     return (r.rows[0] as User) ?? null;

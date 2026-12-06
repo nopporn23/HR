@@ -113,7 +113,11 @@ export async function deleteAccountAction(_: FormState, fd: FormData): Promise<F
   const pw = typeof fd.get("password") === "string" ? (fd.get("password") as string).slice(0, 200) : "";
   const pool = getPool()!;
   const r = await pool.query("SELECT password_hash FROM users WHERE id=$1", [user.id]);
-  if (!r.rows[0] || !(await verifyPassword(pw, r.rows[0].password_hash))) return { error: "รหัสผ่านไม่ถูกต้อง" };
+  if (user.has_password) {
+    if (!r.rows[0] || !(await verifyPassword(pw, r.rows[0].password_hash))) return { error: "รหัสผ่านไม่ถูกต้อง" };
+  } else if (pw.trim().toLowerCase() !== user.email.toLowerCase()) {
+    return { error: "พิมพ์อีเมลของบัญชีให้ตรงเพื่อยืนยันการลบ" }; // บัญชี Google ไม่มีรหัสผ่านในระบบ
+  }
   if (user.role === "admin") {
     const n = await pool.query("SELECT count(*)::int AS n FROM users WHERE role='admin' AND status='active'");
     if (n.rows[0].n <= 1) return { error: "ลบไม่ได้ — คุณเป็นผู้ดูแลระบบคนสุดท้าย" };

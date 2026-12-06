@@ -41,11 +41,11 @@ export function RegisterForm() {
   );
 }
 
-export function DeleteForm() {
+export function DeleteForm({ hasPassword = true }: { hasPassword?: boolean }) {
   const [s, act, pending] = useActionState(deleteAccountAction, null);
   return (
     <form action={act} className="authform">
-      <label className="fld"><span>ยืนยันด้วยรหัสผ่าน</span><input name="password" type="password" autoComplete="current-password" required /></label>
+      <label className="fld"><span>{hasPassword ? "ยืนยันด้วยรหัสผ่าน" : "พิมพ์อีเมลของบัญชีเพื่อยืนยัน"}</span><input name="password" type={hasPassword ? "password" : "email"} autoComplete="off" required /></label>
       <Msg s={s} />
       <button className="btn-danger" disabled={pending} onClick={(e) => { if (!confirm("ยืนยันลบบัญชีถาวร? ไม่สามารถกู้คืนได้")) e.preventDefault(); }}>ลบบัญชีของฉัน</button>
     </form>
