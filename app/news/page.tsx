@@ -14,7 +14,7 @@ export default async function Page() {
   return (
     <>
       <Header />
-      <main className="wrap acct">
+      <main id="main" className="wrap acct">
         <section className="card">
           <h1 style={{ margin: 0, color: "var(--navy)" }}>ข่าวสารและการอัปเดตระบบ</h1>
           <p className="muted small">ประกาศจากผู้ดูแลระบบ เช่น ฟีเจอร์ใหม่ การปรับปรุง และช่วงปิดปรับปรุงระบบ{user?.role === "admin" && <> · <a href="/admin/announcements">จัดการประกาศ</a></>}</p>

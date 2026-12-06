@@ -13,7 +13,7 @@ export default function Handbook() {
   return (
     <>
       <Header />
-      <main>
+      <main id="main">
         <section className="hero small"><div className="wrap">
           <h1>คู่มือ HR</h1>
           <p>ศัพท์ HR · สถานการณ์จริงพร้อมขั้นตอนจัดการ · PDPA สำหรับ HR</p>

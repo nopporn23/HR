@@ -12,7 +12,7 @@ export default function Foreign() {
   return (
     <>
       <Header />
-      <main>
+      <main id="main">
         <section className="hero small"><div className="wrap">
           <h1>กฎหมายแรงงานต่างด้าว</h1>
           <p>เมียนมา · ลาว · กัมพูชา · จีน — ช่องทางการจ้าง เอกสาร หน้าที่นายจ้าง บทลงโทษ และความปลอดภัย</p>

@@ -12,7 +12,7 @@ export default function Career() {
   return (
     <>
       <Header />
-      <main>
+      <main id="main">
         <section className="hero small"><div className="wrap">
           <h1>เส้นทางสู่การเป็น HR</h1>
           <p>ต้องเรียนอะไร จบอะไร ทักษะและใบรับรองที่ควรมี เส้นทางเติบโต และตัวอย่าง Job Description ของ HR แต่ละสายงาน</p>

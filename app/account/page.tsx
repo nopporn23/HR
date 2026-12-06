@@ -19,7 +19,7 @@ export default async function Page() {
   return (
     <>
       <Header />
-      <main className="wrap acct">
+      <main id="main" className="wrap acct">
         <section className="profile card">
           <div className="avatar" aria-hidden="true">{u.name.trim().charAt(0).toUpperCase()}</div>
           <div className="pinfo">

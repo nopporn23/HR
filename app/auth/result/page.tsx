@@ -22,7 +22,7 @@ export default async function Page({ searchParams }: { searchParams: Promise<{ r
   return (
     <>
       <Header />
-      <main className="wrap authpage">
+      <main id="main" className="wrap authpage">
         <div className="card authcard">
           <h1>{m.t}</h1>
           <p className={"msg " + (m.ok ? "ok" : "err")}>{m.d}</p>

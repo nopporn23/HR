@@ -18,7 +18,7 @@ export default async function Page() {
   return (
     <>
       <Header />
-      <main className="wrap acct">
+      <main id="main" className="wrap acct">
         <section className="card">
           <h1 style={{ margin: 0, color: "var(--navy)" }}>ประกาศข่าวสาร / อัปเดตระบบ</h1>
           <p className="muted small"><Link href="/account">← บัญชีของฉัน</Link> · <Link href="/news">ดูหน้าที่ผู้ใช้เห็น</Link></p>

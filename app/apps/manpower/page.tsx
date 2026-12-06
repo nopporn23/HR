@@ -10,7 +10,7 @@ export default function Page() {
   return (
     <>
       <Header />
-      <main>
+      <main id="main">
         <section className="hero small noprint"><div className="wrap">
           <p className="muted" style={{ margin: 0 }}><Link href="/apps" style={{ color: "inherit" }}>← โปรแกรมช่วย HR</Link></p>
           <h1>1. วางแผนอัตรากำลัง</h1>

@@ -10,7 +10,7 @@ export default function Page() {
   return (
     <>
       <Header />
-      <main className="wrap authpage">
+      <main id="main" className="wrap authpage">
         <div className="card authcard">
           <h1>ลงทะเบียนเข้าใช้งาน</h1>
           <p className="muted">กรอกข้อมูลเท่าที่จำเป็น ผู้ดูแลระบบจะตรวจสอบและอนุมัติก่อนเข้าใช้งาน</p>

@@ -9,7 +9,7 @@ export default function Tools() {
   return (
     <>
       <Header />
-      <main>
+      <main id="main">
         <section className="hero small"><div className="wrap">
           <h1>เครื่องมือคำนวณสำหรับ HR</h1>
           <p>OT · ประกันสังคม · อายุงาน/พักร้อน · ค่าชดเชย — คำนวณในเครื่องคุณ ไม่ส่งข้อมูลไปที่ใด</p>

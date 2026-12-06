@@ -15,7 +15,7 @@ export default async function Page() {
   return (
     <>
       <Header />
-      <main className="wrap authpage wide">
+      <main id="main" className="wrap authpage wide">
         <div className="card">
           <h1>ประวัติการเข้าใช้งานทั้งระบบ</h1>
           <p className="muted small"><Link href="/account">← บัญชีของฉัน</Link> · <Link href="/admin/users">จัดการผู้ใช้</Link> · แสดง 200 รายการล่าสุด</p>

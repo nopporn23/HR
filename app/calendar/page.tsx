@@ -25,7 +25,7 @@ export default function Cal() {
   return (
     <>
       <Header />
-      <main>
+      <main id="main">
         <section className="hero small"><div className="wrap">
           <h1>ปฏิทินงาน HR ตลอดปี</h1>
           <p>งานประจำเดือนและประจำปีที่ HR ไม่ควรลืม — ภาษี ประกันสังคม เงินทดแทน ประเมินผล</p>

@@ -10,7 +10,7 @@ export default function Page() {
   return (
     <>
       <Header />
-      <main className="wrap authpage">
+      <main id="main" className="wrap authpage">
         <div className="card authcard">
           <h1>เข้าสู่ระบบ</h1>
           <LoginForm />

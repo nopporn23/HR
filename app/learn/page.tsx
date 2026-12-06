@@ -14,7 +14,7 @@ export default function Learn() {
   return (
     <>
       <Header />
-      <main>
+      <main id="main">
         <section className="hero small">
           <div className="wrap hero-grid">
             <div>

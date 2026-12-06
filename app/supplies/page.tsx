@@ -10,7 +10,7 @@ export default function Supplies() {
   return (
     <>
       <Header />
-      <main>
+      <main id="main">
         <section className="hero small"><div className="wrap">
           <h1>ของใช้สำนักงาน HR</h1>
           <p>แฟ้มเอกสาร ที่ใส่บัตรพนักงาน ปากกา หนังสือ HR — ของใช้ที่ HR ใช้บ่อย พร้อมเหตุผลและเคล็ดลับการเลือก</p>

@@ -10,7 +10,7 @@ export default function Page() {
   return (
     <>
       <Header />
-      <main>
+      <main id="main">
         <section className="hero small"><div className="wrap">
           <h1>KPI และแผนงานประจำปีของ HR</h1>
           <p>ตัวอย่างตัวชี้วัด สูตรคำนวณ และแผนงานรายไตรมาส แยกตามสายงาน HR — เลือกตำแหน่งแล้วนำไปปรับใช้</p>

@@ -1,5 +1,10 @@
 import type { Metadata, Viewport } from "next";
 import "./globals.css";
+import "./ds.css";
+import { IBM_Plex_Sans_Thai, Inter } from "next/font/google";
+
+const th = IBM_Plex_Sans_Thai({ subsets: ["thai", "latin"], weight: ["300", "400", "500", "600", "700"], variable: "--font-th", display: "swap" });
+const en = Inter({ subsets: ["latin"], variable: "--font-en", display: "swap" });
 import Effects from "../components/Effects";
 import FullscreenButton from "../components/FullscreenButton";
 import PwaInstall from "../components/PwaInstall";
@@ -13,11 +18,11 @@ export const metadata: Metadata = {
   appleWebApp: { capable: true, title: "HR Hub", statusBarStyle: "default" },
 };
 
-export const viewport: Viewport = { themeColor: "#1a3a5c", width: "device-width", initialScale: 1 };
+export const viewport: Viewport = { themeColor: "#2563EB", width: "device-width", initialScale: 1 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="th">
+    <html lang="th" className={`${en.variable} ${th.variable}`}>
       <body>{children}<Effects /><FullscreenButton /><PwaInstall /></body>
     </html>
   );

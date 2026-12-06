@@ -10,7 +10,7 @@ export default function Law() {
   return (
     <>
       <Header />
-      <main>
+      <main id="main">
         <section className="hero small"><div className="wrap">
           <h1>กฎหมายแรงงานพื้นฐาน</h1>
           <p>สรุปสาระสำคัญของ พ.ร.บ.คุ้มครองแรงงาน พ.ศ. 2541 ที่ HR ใหม่ต้องรู้ — เวลาทำงาน วันหยุด การลา OT ค่าชดเชย ประกันสังคม</p>

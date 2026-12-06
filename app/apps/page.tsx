@@ -21,7 +21,7 @@ export default function Page() {
   return (
     <>
       <Header />
-      <main>
+      <main id="main">
         <section className="hero small"><div className="wrap">
           <h1>โปรแกรมช่วย HR ทำงาน</h1>
           <p>เครื่องมือสำหรับงาน 8 ขั้นตามวงจรงาน HR — กรอกข้อมูล ได้รายงานพร้อมพิมพ์ หรือส่งออก Excel / PDF</p>
