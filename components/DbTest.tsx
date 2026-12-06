@@ -1,7 +1,7 @@
 "use client";
 import { useState } from "react";
 
-type R = { source?: string | null; ok?: boolean; db?: string; env_set?: boolean; users_table?: boolean; code?: string };
+type R = { env_names?: Record<string, string>; source?: string | null; ok?: boolean; db?: string; env_set?: boolean; users_table?: boolean; code?: string };
 
 const HINT: Record<string, string> = {
   "not-configured": "เว็บยังไม่เห็น DATABASE_URL — ตรวจ Variables ของ service HR แล้ว Deploy ใหม่",
@@ -25,6 +25,9 @@ export default function DbTest() {
   return (
     <div className="dbtest">
       <button type="button" className="btn-ghost" onClick={run} disabled={busy}>{busy ? "กำลังทดสอบ…" : "ทดสอบเชื่อมต่อฐานข้อมูล"}</button>
+      {r && r.db !== "connected" && r.env_names && (
+        <p className="mini">ตัวแปรที่เว็บเห็น: {Object.keys(r.env_names).length ? Object.entries(r.env_names).map(([k, v]) => `${k} (${v === "set" ? "มีค่า" : "ว่าง"})`).join(", ") : "ไม่พบตัวแปร DATABASE/PG เลย"}</p>
+      )}
       {r && (
         <p className={"msg " + (r.db === "connected" ? "ok" : "err")} role="status">
           {r.db === "connected"
