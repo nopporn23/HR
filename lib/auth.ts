@@ -67,8 +67,11 @@ export function ensureSchema(): Promise<void> {
           at timestamptz NOT NULL DEFAULT now(),
           event text NOT NULL,
           actor_id uuid,
-          target_id uuid
+          target_id uuid,
+          detail text
         );
+        ALTER TABLE audit_log ADD COLUMN IF NOT EXISTS detail text;
+        CREATE INDEX IF NOT EXISTS audit_actor_at ON audit_log(actor_id, at DESC);
       `);
     } finally {
       await c.query("SELECT pg_advisory_unlock(727001)").catch(() => {});
@@ -78,10 +81,10 @@ export function ensureSchema(): Promise<void> {
   return schemaReady;
 }
 
-export async function audit(event: string, actor?: string | null, target?: string | null) {
+export async function audit(event: string, actor?: string | null, target?: string | null, detail?: string | null) {
   const pool = getPool();
   if (!pool) return;
-  await pool.query("INSERT INTO audit_log(event, actor_id, target_id) VALUES ($1,$2,$3)", [event, actor ?? null, target ?? null]).catch(() => {});
+  await pool.query("INSERT INTO audit_log(event, actor_id, target_id, detail) VALUES ($1,$2,$3,$4)", [event, actor ?? null, target ?? null, detail ?? null]).catch(() => {});
 }
 
 /* ---------- session ---------- */

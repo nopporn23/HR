@@ -22,7 +22,7 @@ export default async function Page() {
       <main className="wrap authpage wide">
         <div className="card">
           <h1>จัดการผู้ใช้</h1>
-          <p className="muted small"><Link href="/account">← บัญชีของฉัน</Link> · ตรวจสอบว่าเป็นพนักงานจริงก่อนอนุมัติ</p>
+          <p className="muted small"><Link href="/account">← บัญชีของฉัน</Link> · <Link href="/admin/history">ประวัติเข้าใช้งาน</Link> · ตรวจสอบว่าเป็นพนักงานจริงก่อนอนุมัติ</p>
           <div className="tablewrap">
             <table className="tbl">
               <thead><tr><th>ชื่อ</th><th>อีเมล</th><th>สถานะ</th><th>สมัครเมื่อ</th><th>เข้าล่าสุด</th><th></th></tr></thead>

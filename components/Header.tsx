@@ -17,8 +17,8 @@ export default function Header() {
           <Link href="/supplies">ของใช้ HR</Link>
           <Link href="/handbook">คู่มือ HR</Link>
           <Link href="/#links">ลิงก์</Link>
-          <AuthLink />
         </nav>
+        <AuthLink />
       </div>
     </header>
   );

@@ -1,5 +1,8 @@
 "use server";
 import { redirect } from "next/navigation";
+import { headers } from "next/headers";
+import { deviceLabel } from "../../lib/ua";
+import { purgeOld } from "../../lib/history";
 import { timingSafeEqual } from "node:crypto";
 import { getPool } from "../../lib/db";
 import { ensureSchema, hashPassword, verifyPassword, DUMMY_HASH, createSession, destroySession, getUser, audit, CONSENT_VERSION, MAX_FAILED, LOCK_MINUTES } from "../../lib/auth";
@@ -8,6 +11,7 @@ export type FormState = { ok?: boolean; error?: string; message?: string } | nul
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const s = (v: FormDataEntryValue | null, max = 300) => (typeof v === "string" ? v.trim().slice(0, max) : "");
+const device = async () => deviceLabel((await headers()).get("user-agent"));
 const NO_DB = { error: "ระบบฐานข้อมูลยังไม่ได้ตั้งค่า กรุณาติดต่อผู้ดูแลระบบ" };
 
 function safeEq(a: string, b: string) {
@@ -51,7 +55,7 @@ export async function registerAction(_: FormState, fd: FormData): Promise<FormSt
       `INSERT INTO users(email,name,password_hash,role,status,consent_version)
        VALUES ($1,$2,$3,$4,$5,$6) ON CONFLICT (lower(email)) DO NOTHING RETURNING id`,
       [email, name, hash, role, status, CONSENT_VERSION]);
-    if (r.rowCount) await audit("register", r.rows[0].id, r.rows[0].id);
+    if (r.rowCount) await audit("register", r.rows[0].id, r.rows[0].id, await device());
   } catch {
     return { error: "เกิดข้อผิดพลาดของระบบ กรุณาลองใหม่" };
   }
@@ -78,14 +82,15 @@ export async function loginAction(_: FormState, fd: FormData): Promise<FormState
     if (!ok) {
       const n = u.failed_attempts + 1;
       await pool.query("UPDATE users SET failed_attempts=$2::int, locked_until=CASE WHEN $2::int>=$3::int THEN now()+make_interval(mins=>$4::int) ELSE locked_until END WHERE id=$1", [u.id, n, MAX_FAILED, LOCK_MINUTES]);
-      await audit("login_fail", u.id, u.id);
+      await audit("login_fail", u.id, u.id, await device());
       return BAD;
     }
     if (u.status === "pending") return { error: "บัญชีของคุณรอผู้ดูแลระบบอนุมัติ" };
     if (u.status !== "active") return BAD;
     await pool.query("UPDATE users SET failed_attempts=0, locked_until=NULL, last_login_at=now() WHERE id=$1", [u.id]);
     await createSession(u.id);
-    await audit("login", u.id, u.id);
+    await audit("login", u.id, u.id, await device());
+    void purgeOld();
     uid = u.id;
   } catch {
     return { error: "เกิดข้อผิดพลาดของระบบ กรุณาลองใหม่" };
@@ -95,6 +100,8 @@ export async function loginAction(_: FormState, fd: FormData): Promise<FormState
 }
 
 export async function logoutAction() {
+  const u = await getUser();
+  if (u) await audit("logout", u.id, u.id, await device());
   await destroySession();
   redirect("/");
 }
@@ -110,8 +117,10 @@ export async function deleteAccountAction(_: FormState, fd: FormData): Promise<F
     const n = await pool.query("SELECT count(*)::int AS n FROM users WHERE role='admin' AND status='active'");
     if (n.rows[0].n <= 1) return { error: "ลบไม่ได้ — คุณเป็นผู้ดูแลระบบคนสุดท้าย" };
   }
-  await audit("delete_account", user.id, user.id);
+  // PDPA: ลบประวัติที่ผูกกับบัญชีนี้ทั้งหมด แล้วบันทึกเพียงว่ามีการลบบัญชี (ไม่ระบุตัวตน)
+  await pool.query("DELETE FROM audit_log WHERE actor_id=$1 OR target_id=$1", [user.id]);
   await pool.query("DELETE FROM users WHERE id=$1", [user.id]);
+  await audit("delete_account", null, null);
   await destroySession();
   redirect("/?deleted=1");
 }
