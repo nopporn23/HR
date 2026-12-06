@@ -28,7 +28,6 @@ export function RegisterForm() {
     <form action={act} className="authform">
       <label className="fld"><span>ชื่อ-นามสกุล</span><input name="name" autoComplete="name" required maxLength={100} /></label>
       <label className="fld"><span>อีเมล (ใช้เข้าสู่ระบบ)</span><input name="email" type="email" autoComplete="username" required maxLength={254} /></label>
-      <label className="fld"><span>แผนก (ไม่บังคับ)</span><input name="department" maxLength={100} /></label>
       <label className="fld"><span>รหัสผ่าน (อย่างน้อย 10 ตัวอักษร)</span><input name="password" type="password" autoComplete="new-password" required minLength={10} maxLength={128} /></label>
       <label className="fld"><span>ยืนยันรหัสผ่าน</span><input name="password2" type="password" autoComplete="new-password" required minLength={10} maxLength={128} /></label>
       <input name="website" tabIndex={-1} autoComplete="off" className="hp" aria-hidden="true" />

@@ -20,7 +20,6 @@ export async function registerAction(_: FormState, fd: FormData): Promise<FormSt
   if (s(fd.get("website"))) return { ok: true, message: "ส่งคำขอลงทะเบียนแล้ว" }; // honeypot
   const name = s(fd.get("name"), 100);
   const email = s(fd.get("email"), 254).toLowerCase();
-  const department = s(fd.get("department"), 100) || null;
   const pw = typeof fd.get("password") === "string" ? (fd.get("password") as string) : "";
   const pw2 = typeof fd.get("password2") === "string" ? (fd.get("password2") as string) : "";
   const setup = s(fd.get("setup"), 200);
@@ -49,9 +48,9 @@ export async function registerAction(_: FormState, fd: FormData): Promise<FormSt
     }
     const hash = await hashPassword(pw);
     const r = await pool.query(
-      `INSERT INTO users(email,name,department,password_hash,role,status,consent_version)
-       VALUES ($1,$2,$3,$4,$5,$6,$7) ON CONFLICT (lower(email)) DO NOTHING RETURNING id`,
-      [email, name, department, hash, role, status, CONSENT_VERSION]);
+      `INSERT INTO users(email,name,password_hash,role,status,consent_version)
+       VALUES ($1,$2,$3,$4,$5,$6) ON CONFLICT (lower(email)) DO NOTHING RETURNING id`,
+      [email, name, hash, role, status, CONSENT_VERSION]);
     if (r.rowCount) await audit("register", r.rows[0].id, r.rows[0].id);
   } catch {
     return { error: "เกิดข้อผิดพลาดของระบบ กรุณาลองใหม่" };

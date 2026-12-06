@@ -11,7 +11,7 @@ const SESSION_DAYS = 7;
 export const MAX_FAILED = 5;
 export const LOCK_MINUTES = 15;
 
-export type User = { id: string; email: string; name: string; department: string | null; role: "user" | "admin"; status: "pending" | "active" | "disabled"; created_at: Date };
+export type User = { id: string; email: string; name: string; role: "user" | "admin"; status: "pending" | "active" | "disabled"; created_at: Date };
 
 /* ---------- password (scrypt, ไม่ใช้ไลบรารีภายนอก) ---------- */
 export async function hashPassword(pw: string): Promise<string> {
@@ -44,7 +44,6 @@ export function ensureSchema(): Promise<void> {
           id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
           email text NOT NULL,
           name text NOT NULL,
-          department text,
           password_hash text NOT NULL,
           role text NOT NULL DEFAULT 'user' CHECK (role IN ('user','admin')),
           status text NOT NULL DEFAULT 'pending' CHECK (status IN ('pending','active','disabled')),
@@ -112,7 +111,7 @@ export async function getUser(): Promise<User | null> {
   try {
     await ensureSchema();
     const r = await pool.query(
-      `SELECT u.id,u.email,u.name,u.department,u.role,u.status,u.created_at
+      `SELECT u.id,u.email,u.name,u.role,u.status,u.created_at
        FROM sessions s JOIN users u ON u.id=s.user_id
        WHERE s.token_hash=$1 AND s.expires_at>now() AND u.status='active'`, [sha(token)]);
     return (r.rows[0] as User) ?? null;

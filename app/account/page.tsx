@@ -21,7 +21,6 @@ export default async function Page() {
           <table className="kv"><tbody>
             <tr><th>ชื่อ</th><td>{u.name}</td></tr>
             <tr><th>อีเมล</th><td>{u.email}</td></tr>
-            <tr><th>แผนก</th><td>{u.department ?? "-"}</td></tr>
             <tr><th>สิทธิ์</th><td>{u.role === "admin" ? "ผู้ดูแลระบบ" : "ผู้ใช้ทั่วไป"}</td></tr>
           </tbody></table>
           <div className="row">

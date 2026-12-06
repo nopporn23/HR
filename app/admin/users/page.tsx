@@ -14,7 +14,7 @@ const label = { pending: "รออนุมัติ", active: "ใช้งา
 export default async function Page() {
   const me = await getUser();
   if (!me || me.role !== "admin") redirect("/login");
-  const r = await getPool()!.query("SELECT id,name,email,department,role,status,created_at,last_login_at FROM users ORDER BY (status='pending') DESC, created_at DESC LIMIT 500");
+  const r = await getPool()!.query("SELECT id,name,email,role,status,created_at,last_login_at FROM users ORDER BY (status='pending') DESC, created_at DESC LIMIT 500");
   const fmt = (d: Date | null) => (d ? new Date(d).toLocaleString("th-TH", { dateStyle: "short", timeStyle: "short" }) : "-");
   return (
     <>
@@ -25,11 +25,11 @@ export default async function Page() {
           <p className="muted small"><Link href="/account">← บัญชีของฉัน</Link> · ตรวจสอบว่าเป็นพนักงานจริงก่อนอนุมัติ</p>
           <div className="tablewrap">
             <table className="tbl">
-              <thead><tr><th>ชื่อ</th><th>อีเมล</th><th>แผนก</th><th>สถานะ</th><th>สมัครเมื่อ</th><th>เข้าล่าสุด</th><th></th></tr></thead>
+              <thead><tr><th>ชื่อ</th><th>อีเมล</th><th>สถานะ</th><th>สมัครเมื่อ</th><th>เข้าล่าสุด</th><th></th></tr></thead>
               <tbody>
                 {r.rows.map((u) => (
                   <tr key={u.id}>
-                    <td>{u.name}{u.role === "admin" ? " 👑" : ""}</td><td>{u.email}</td><td>{u.department ?? "-"}</td>
+                    <td>{u.name}{u.role === "admin" ? " 👑" : ""}</td><td>{u.email}</td>
                     <td><span className={"pill " + u.status}>{label[u.status as keyof typeof label]}</span></td>
                     <td>{fmt(u.created_at)}</td><td>{fmt(u.last_login_at)}</td>
                     <td>
